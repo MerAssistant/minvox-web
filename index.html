@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MinVox · Descarga masiva de facturas de la DIAN</title>
+  <meta name="description" content="MinVox descarga tus facturas electrónicas recibidas y emitidas de la DIAN en bloque, las ordena por NIT y genera el reporte en Excel.">
+  <meta property="og:title" content="MinVox · Descarga masiva de facturas de la DIAN">
+  <meta property="og:description" content="Deja de descargar factura por factura. Hazlo en bloque desde tu propio computador.">
+  <meta property="og:image" content="assets/dashboard.png">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#inicio"><img src="assets/logo.png" alt="" width="36" height="36"> MinVox</a>
+  <nav aria-label="Principal">
+    <a href="#recorrido">Recorrido</a>
+    <a href="#pasos">Cómo funciona</a>
+    <a href="#precios">Precios</a>
+    <a href="#preguntas">Preguntas</a>
+    <button id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+  </nav>
+</header>
+
+<main id="inicio">
+
+  <section class="hero">
+    <h1>¿Descargando facturas una por una?</h1>
+    <p class="lead">MinVox descarga tus facturas electrónicas de la DIAN en bloque, las deja ordenadas por NIT y te entrega el reporte en Excel.</p>
+    <div class="actions">
+      <!-- CAMBIA MerAssistant por tu usuario de GitHub -->
+      <a class="btn primary" href="https://github.com/MerAssistant/minvox-web/releases/latest">Descargar MinVox</a>
+      <a class="btn" href="https://wa.me/573028030839?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20MinVox">Escribir por WhatsApp</a>
+    </div>
+    <p class="note">Para Windows. Pruébalo 3 días antes de pagar.</p>
+  </section>
+
+  <section id="recorrido" class="block">
+    <h2>Así se ve por dentro</h2>
+
+    <article class="tour">
+      <div>
+        <h3>Todo desde una sola pantalla</h3>
+        <p>Elige el rango de fechas y si quieres Recibidos o Enviados, sube el listado de la DIAN, pega el enlace con token y pulsa Iniciar proceso. El avance se ve en pantalla mientras descarga.</p>
+      </div>
+      <img class="shot" src="assets/dashboard.png" width="1400" height="975"
+           alt="Pantalla principal de MinVox: rango de fechas, listado de la DIAN, enlace con token y progreso de la descarga">
+    </article>
+
+    <article class="tour flip">
+      <div>
+        <h3>Tus facturas, a la vista</h3>
+        <p>Cada factura descargada queda en una lista con su serie y sus archivos. Elige la empresa por su NIT, busca por serie, revisa la vista previa, marca las que necesitas y expórtalas en PDF, XML o ambos.</p>
+      </div>
+      <img class="shot" src="assets/facturas.png" width="1400" height="884" loading="lazy"
+           alt="Lista de facturas recibidas con buscador, selección por rango y exportación a PDF y XML">
+    </article>
+
+    <article class="tour">
+      <div>
+        <h3>Reporte en Excel por empresa</h3>
+        <p>Elige la empresa por su NIT y un rango de fechas, y MinVox genera el reporte en Excel. Los reportes anteriores quedan guardados para abrirlos o exportarlos cuando quieras.</p>
+      </div>
+      <img class="shot" src="assets/reportes.png" width="1400" height="907" loading="lazy"
+           alt="Gestor de reportes con empresa por NIT, rango de fechas y lista de reportes generados">
+    </article>
+
+    <article class="tour flip">
+      <div>
+        <h3>Fácil de configurar</h3>
+        <p>Cambia entre tema claro y oscuro, abre con un clic la carpeta donde se guardan tus descargas y reportes (una por empresa) y encuentra el registro de errores para enviarlo a soporte. Ese registro no incluye tu token.</p>
+      </div>
+      <img class="shot" src="assets/config.png" width="1400" height="909" loading="lazy"
+           alt="Configuración de MinVox con selector de tema claro u oscuro y acceso a las carpetas de descargas">
+    </article>
+  </section>
+
+  <section id="pasos" class="block alt">
+    <h2>Cómo funciona</h2>
+    <ol class="steps">
+      <li><strong>Elige las fechas y el tipo.</strong> Escribe el rango y marca Recibidos o Enviados.</li>
+      <li><strong>Sube el listado de la DIAN.</strong> Arrastra el archivo .zip o .xlsx que descargas del portal.</li>
+      <li><strong>Pega el enlace con token.</strong> Lo genera la DIAN al iniciar sesión y vence cada hora.</li>
+      <li><strong>Pulsa Iniciar proceso.</strong> MinVox descarga, ordena por NIT y prepara el reporte.</li>
+    </ol>
+    <p class="note">Mientras descarga se abre una ventana pequeña de Google Chrome. Es normal: así trabaja con el portal de la DIAN. Si el token vence a mitad del proceso, MinVox te pide uno nuevo y sigue donde se quedó.</p>
+  </section>
+
+  <section id="precios" class="block">
+    <h2>Precios</h2>
+    <p class="lead">Empiezas con 3 días de uso para probarlo. Después activas el plan que prefieras, sin límite de empresas.</p>
+
+    <form id="pedido" class="order" novalidate>
+      <fieldset class="plans">
+        <legend class="sr-only">Elige tu plan</legend>
+        <label class="plan">
+          <input type="radio" name="plan" value="Mensual" data-precio="$19.900 COP / mes">
+          <span class="plan-body">
+            <span class="plan-name">Mensual</span>
+            <span class="price">$19.900 <small>COP / mes</small></span>
+            <span class="plan-desc">Acceso por 30 días.</span>
+          </span>
+        </label>
+        <label class="plan">
+          <input type="radio" name="plan" value="Anual" data-precio="$159.000 COP / año" checked>
+          <span class="plan-body">
+            <span class="plan-name">Anual</span>
+            <span class="price">$159.000 <small>COP / año</small></span>
+            <span class="plan-desc">Incluye acceso anticipado a los nuevos módulos.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <label class="id-field" for="equipo">Si ya instalaste MinVox, pega aquí tu ID</label>
+      <input id="equipo" type="text" placeholder="Ej.: ABCD-EFGH-1234" autocomplete="off" maxlength="14">
+      <p id="aviso" class="note" role="status"></p>
+
+      <button class="btn primary" type="submit">Pedir mi código por WhatsApp</button>
+      <p class="note">El código se genera para tu equipo. Instala MinVox, pulsa "Copiar ID" en Configuración y pégalo aquí. Si aún no lo tienes, puedes enviar el pedido igual y nos lo das por WhatsApp.</p>
+    </form>
+  </section>
+
+  <section id="preguntas" class="block alt">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Qué necesito para usarlo?</summary>
+      <p>Un computador con Windows, Google Chrome instalado y acceso a tu cuenta de la DIAN.</p>
+    </details>
+    <details>
+      <summary>¿Qué es el token y por qué vence?</summary>
+      <p>Es el enlace temporal que genera la DIAN al iniciar sesión. Vence cada hora, no por el uso. Si vence durante la descarga, MinVox te pide pegar uno nuevo y continúa.</p>
+    </details>
+    <details>
+      <summary>¿Por qué se abre una ventana de Chrome?</summary>
+      <p>MinVox usa tu Google Chrome para entrar al portal de la DIAN. La ventana es pequeña y se cierra sola al terminar. Si aparece la verificación de seguridad, la app te avisa para que la resuelvas.</p>
+    </details>
+    <details>
+      <summary>Windows muestra "Windows protegió su PC" al instalar. ¿Es normal?</summary>
+      <p>Sí, es un aviso habitual en programas nuevos que aún no tienen firma digital. Pulsa "Más información" y luego "Ejecutar de todas formas".</p>
+    </details>
+    <details>
+      <summary>¿Puedo usarlo con varias empresas?</summary>
+      <p>Sí. No hay límite de empresas y cada una queda en su carpeta por NIT.</p>
+    </details>
+    <details>
+      <summary>¿Mis facturas pasan por algún servidor tuyo?</summary>
+      <p>No. MinVox se ejecuta en tu computador y guarda los archivos allí.</p>
+    </details>
+  </section>
+
+  <section class="block">
+    <h2>Empieza hoy con tus 3 días de prueba</h2>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/MerAssistant/minvox-web/releases/latest">Descargar MinVox</a>
+      <a class="btn" href="https://wa.me/573028030839?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20MinVox">Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>MinVox · Contacto: <a href="https://wa.me/573028030839">WhatsApp 302 803 0839</a></p>
+  <p>MinVox no es un producto de la DIAN ni está afiliado a ella.</p>
+</footer>
+
+</body>
+</html>
